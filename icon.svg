@@ -1,8 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="26" fill="#0b0e17"/>
-  <path d="M20 66a44 40 0 0 1 88 0z" fill="#e64533"/>
-  <circle cx="46" cy="52" r="9" fill="#fff"/><circle cx="82" cy="48" r="7" fill="#fff"/><circle cx="64" cy="36" r="6" fill="#fff"/>
-  <rect x="42" y="66" width="44" height="34" rx="12" fill="#ffe3c8"/>
-  <circle cx="55" cy="82" r="4" fill="#2d2d44"/><circle cx="73" cy="82" r="4" fill="#2d2d44"/>
-  <circle cx="104" cy="104" r="16" fill="#ffd700" stroke="#c98a00" stroke-width="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb347"/>
+      <stop offset=".5" stop-color="#ff6a3d"/>
+      <stop offset="1" stop-color="#e62e2e"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c07dff"/>
+      <stop offset="1" stop-color="#7d3cff"/>
+    </linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4fe0c8"/>
+      <stop offset="1" stop-color="#149e87"/>
+    </linearGradient>
+  </defs>
+
+  <!-- nền -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="410" cy="100" r="90" fill="#ffffff" opacity=".12"/>
+
+  <!-- vệt tốc độ -->
+  <g stroke="#ffffff" stroke-opacity=".4" stroke-linecap="round">
+    <path d="M70 150 h110" stroke-width="16"/>
+    <path d="M50 205 h80" stroke-width="13"/>
+    <path d="M90 260 h60" stroke-width="10"/>
+  </g>
+
+  <!-- đường chạy -->
+  <path d="M128 512 L226 368 L286 368 L384 512 Z" fill="#33334a"/>
+  <path d="M256 500 L256 380" stroke="#ffffff" stroke-width="10" stroke-dasharray="24 20" opacity=".85"/>
+
+  <!-- đồng xu -->
+  <g>
+    <circle cx="404" cy="168" r="40" fill="#ffd93d" stroke="#c98a00" stroke-width="8"/>
+    <circle cx="404" cy="168" r="18" fill="none" stroke="#c98a00" stroke-width="7"/>
+    <circle cx="448" cy="268" r="27" fill="#ffd93d" stroke="#c98a00" stroke-width="7"/>
+    <circle cx="448" cy="268" r="11" fill="none" stroke="#c98a00" stroke-width="5"/>
+  </g>
+
+  <!-- bóng đổ -->
+  <ellipse cx="252" cy="432" rx="96" ry="17" fill="#000000" opacity=".28"/>
+
+  <!-- ===== NHÂN VẬT ===== -->
+  <!-- tóc bay -->
+  <path d="M300 118 C 252 96, 196 118, 176 168 C 162 204, 176 236, 196 254 C 188 224, 196 200, 214 190 C 204 226, 220 258, 250 270 Z" fill="url(#hair)"/>
+  <!-- tay sau -->
+  <path d="M262 236 C 236 226, 216 210, 204 190" fill="none" stroke="#ffd9b8" stroke-width="19" stroke-linecap="round"/>
+  <circle cx="200" cy="186" r="14" fill="#ffd9b8"/>
+  <!-- chân sau -->
+  <path d="M268 316 C 238 330, 214 350, 202 378" fill="none" stroke="#ffd9b8" stroke-width="21" stroke-linecap="round"/>
+  <ellipse cx="196" cy="392" rx="26" ry="17" transform="rotate(28 196 392)" fill="#7d3cff"/>
+  <!-- váy -->
+  <path d="M262 216 L306 216 L336 318 L232 318 Z" fill="url(#dress)"/>
+  <path d="M262 216 L306 216 L310 236 L258 236 Z" fill="#0f8a76" opacity=".5"/>
+  <!-- chân trước -->
+  <path d="M292 318 C 318 330, 332 348, 336 372" fill="none" stroke="#ffd9b8" stroke-width="21" stroke-linecap="round"/>
+  <ellipse cx="346" cy="386" rx="26" ry="17" transform="rotate(-20 346 386)" fill="#7d3cff"/>
+  <!-- tay trước -->
+  <path d="M296 234 C 322 244, 336 258, 342 276" fill="none" stroke="#ffd9b8" stroke-width="19" stroke-linecap="round"/>
+  <circle cx="345" cy="280" r="14" fill="#ffd9b8"/>
+  <!-- đầu -->
+  <circle cx="296" cy="158" r="56" fill="#ffd9b8"/>
+  <!-- tóc mái + đỉnh -->
+  <path d="M352 158 C 352 106, 316 84, 286 88 C 248 92, 234 122, 238 152 C 250 128, 264 122, 280 126 C 272 140, 272 150, 276 158 C 290 136, 316 124, 352 158 Z" fill="url(#hair)"/>
+  <path d="M352 152 C 356 172, 352 192, 342 204 C 352 200, 364 186, 364 166 Z" fill="url(#hair)"/>
+  <!-- mặt -->
+  <circle cx="312" cy="162" r="8" fill="#2d2d44"/>
+  <circle cx="338" cy="158" r="8" fill="#2d2d44"/>
+  <circle cx="315" cy="159" r="2.6" fill="#ffffff"/>
+  <circle cx="341" cy="155" r="2.6" fill="#ffffff"/>
+  <path d="M314 188 Q 330 198 344 186" fill="none" stroke="#d97b5a" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="300" cy="182" r="7" fill="#ff9d9d" opacity=".7"/>
 </svg>
