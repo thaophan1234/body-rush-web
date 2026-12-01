@@ -1,0 +1,11 @@
+{
+  "name": "Body Rush",
+  "short_name": "Body Rush",
+  "description": "Jump, dodge and collect coins by moving your real body in front of the camera.",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0b0e17",
+  "theme_color": "#e64533",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
