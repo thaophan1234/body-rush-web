@@ -228,10 +228,10 @@ const $ = id => document.getElementById(id);
 const video = $('cam'), pip = $('pip'), pctx = pip.getContext('2d');
 const pipBox = $('pipBox'), overlay = $('overlay'), statusEl = $('status');
 const R = Math.random;
-const ADS = { testing: true, ids: {          // đổi sang ID thật của bạn và đặt testing:false trước khi phát hành
-  banner: 'ca-app-pub-3940256099942544/6300978111',
-  interstitial: 'ca-app-pub-3940256099942544/1033173712',
-  rewarded: 'ca-app-pub-3940256099942544/5224354917' } };
+const ADS = { testing: false, ids: {
+  banner: 'ca-app-pub-4059893058113501/9360600135',
+  interstitial: 'ca-app-pub-4059893058113501/4000015130',
+  rewarded: 'ca-app-pub-4059893058113501/7148710625' } };
 const Ads = {
   get plugin() { return window.Capacitor?.Plugins?.AdMob; },
   get available() { return !!(window.Capacitor?.isNativePlatform?.() && this.plugin); },
@@ -982,18 +982,20 @@ function applyPose(lm, now) {
   if (footSeen) {
     if (P.ankleBaseL === null) { P.ankleBaseL = lm[27].y; P.ankleBaseR = lm[28].y; }
     P.ankleBaseL += (lm[27].y - P.ankleBaseL) * 0.015; P.ankleBaseR += (lm[28].y - P.ankleBaseR) * 0.015;
-    const liftL = Math.max(0, (P.ankleBaseL - lm[27].y) * 16), liftR = Math.max(0, (P.ankleBaseR - lm[28].y) * 16);
+    const liftL = Math.max(0, (P.ankleBaseL - lm[27].y - 0.01) * 26), liftR = Math.max(0, (P.ankleBaseR - lm[28].y - 0.01) * 26);
     P.stepL = P.stepL * 0.55 + liftL * 0.45; P.stepR = P.stepR * 0.55 + liftR * 0.45;
     P.stepVel = P.stepVel * 0.82 + Math.min(1.6, liftL + liftR) * 0.18; P.stepAt = now;
   }
-  if (P.prevLm) {
+  (P.hist ||= []).push(lm); if (P.hist.length > 4) P.hist.shift();
+  if (P.hist.length === 4) {
+    const ref = P.hist[0];
     let e = 0;
     for (const i of [0, 11, 12, 15, 16, 23, 24, 27, 28]) {
-      const w = (lm[i].visibility ?? 1) * (P.prevLm[i].visibility ?? 1);
+      const w = (lm[i].visibility ?? 1) * (ref[i].visibility ?? 1);
       if (w < 0.15) continue;
-      e += (Math.abs(lm[i].x - P.prevLm[i].x) + Math.abs(lm[i].y - P.prevLm[i].y)) * w;
+      e += Math.max(0, Math.abs(lm[i].x - ref[i].x) + Math.abs(lm[i].y - ref[i].y) - 0.025) * w;
     }
-    P.bodyEnergy = P.bodyEnergy * 0.8 + Math.min(2, e * 22) * 0.2;
+    P.bodyEnergy = P.bodyEnergy * 0.8 + Math.min(2, e * 16) * 0.2;
   }
   P.prevLm = lm;
 
@@ -1120,7 +1122,7 @@ function update(dt, now) {
     let sp = 0;
     for (const pl of players) {
       if (!pl.alive) continue;
-      const sv = pl.stepVel < 0.06 ? 0 : pl.stepVel, mv = pl.moveVel < 0.3 ? 0 : pl.moveVel, en = pl.bodyEnergy < 0.05 ? 0 : pl.bodyEnergy;
+      const sv = pl.stepVel < 0.1 ? 0 : pl.stepVel, mv = Math.max(0, pl.moveVel - 4), en = pl.bodyEnergy < 0.12 ? 0 : pl.bodyEnergy;
       pl.speed = Math.min(14, sv * (5 + level * 0.4) + mv * 0.8 + en * 9);
       if (now - pl.seenAt <= 1500) sp = Math.max(sp, pl.speed);
     }
@@ -1481,6 +1483,7 @@ async function start(useKb) {
     runCount++;
     if (!kbMode) { await initCam(); pipBox.classList.add('on', 'big'); }
     else pipBox.classList.remove('on', 'big');
+    if (!GEO) { try { init3D(); } catch (e2) { setProg(0, 'Could not start 3D graphics (WebGL): ' + e2.message); return; } }
     makePlayers(1);
     resetWorld(); usedRevive = false; reviving = false;
     $('title').textContent = '🏃 BODY RUSH';
@@ -1492,6 +1495,8 @@ async function start(useKb) {
     if (kbMode) for (const pl of players) pl.seenAt = performance.now() + 1e9;
   } catch (e) {
     setProg(0, 'Error: ' + e.message + ' — please allow camera access and try again.');
+    toast('⚠️ ' + (e.stack || e.message), 60000);
+    console.error(e);
   } finally {
     $('startBtn').disabled = false;
   }
@@ -1562,6 +1567,8 @@ try {
 } catch (e) {
   setProg(0, 'Could not start 3D graphics (WebGL): ' + e.message);
 }
+window.addEventListener('error', e => { try { toast('⚠️ ' + e.message, 60000); } catch (_) {} });
+window.addEventListener('unhandledrejection', e => { try { toast('⚠️ ' + (e.reason && (e.reason.stack || e.reason.message) || e.reason), 60000); } catch (_) {} });
 window.__sbb = { start, get P() { return P; }, get players() { return players; }, get state() { return state; }, get kb() { return kbMode; }, get obstacles() { return obstacles; }, get blocks() { return blocks; }, get pickups() { return pickups; } };
 </script>
 </body>
